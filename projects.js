@@ -23,8 +23,8 @@ const SITE = {
   email: "adgdumaguin@gmail.com",
   location: "Manila, Philippines",
   vimeo: "https://vimeo.com/user121046718",
-  instagram: "",   // e.g. "https://instagram.com/yourhandle"
-  imdb: "",
+  instagram: "https://www.instagram.com/adam_dmgn/",
+  imdb: "https://www.imdb.com/name/nm14216853/",
   bio: [
     "Adam Dumaguin is a Filipino cinematographer and filmmaker focused on visual storytelling across narrative films, commercials, and music videos.",
     "His work explores the relationship between image, movement, and emotion, with a focus on creating visuals that feel intentional, grounded, and cinematic."
