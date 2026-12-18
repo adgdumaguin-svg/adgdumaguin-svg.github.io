@@ -26,8 +26,17 @@ const SITE = {
   instagram: "https://www.instagram.com/adam_dmgn/",
   imdb: "https://www.imdb.com/name/nm14216853/",
   bio: [
-    "Adam Dumaguin is a Filipino cinematographer and filmmaker focused on visual storytelling across narrative films, commercials, and music videos.",
-    "His work explores the relationship between image, movement, and emotion, with a focus on creating visuals that feel intentional, grounded, and cinematic."
+    "Adam Dumaguin is a Filipino cinematographer and filmmaker based in Manila, working across narrative film, commercials and music videos.",
+    "His work explores the relationship between image, movement and emotion, with a focus on visuals that feel intentional, grounded and cinematic. As director of photography on Only Known to Us (Tayo Lang Ang Nakakaalam), he won Best Cinematography at the 2026 Cinemalaya Independent Film Festival.",
+    "A Digital Film graduate of Mapúa University, he also directs and produces. His commercial work includes campaigns for Ralph Lauren, Bear Brand, Bioderm and Dr. Wong's."
+  ],
+  // Awards and recognition, newest first. Shown under the bio.
+  awards: [
+    { year: "2026", title: "Best Cinematography, Cinemalaya Independent Film Festival", detail: "Balanghai Trophy · Only Known to Us" },
+    { year: "2025", title: "Nominee, Short Movie Director of the Year", detail: "Star Awards for Movies · Kita Mo 'To?" },
+    { year: "",     title: "Best Screenplay, FAMAS Awards", detail: "Kita Mo 'To?" },
+    { year: "2022", title: "Film Ambassador", detail: "Film Development Council of the Philippines" },
+    { year: "2021", title: "Winner, AGBO's No Sleep Till Film Festival", detail: "My House" }
   ],
   // Optional: a Vimeo ID for a showreel. Leave "" to use the first featured project.
   reel: ""
