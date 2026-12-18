@@ -34,7 +34,7 @@ const SITE = {
   awards: [
     { year: "2026", title: "Best Cinematography, Cinemalaya Independent Film Festival", detail: "Balanghai Trophy · Only Known to Us" },
     { year: "2025", title: "Nominee, Short Movie Director of the Year", detail: "Star Awards for Movies · Kita Mo 'To?" },
-    { year: "",     title: "Best Screenplay, FAMAS Awards", detail: "Kita Mo 'To?" },
+    { year: "2024", title: "Best Screenplay, FAMAS Awards", detail: "Kita Mo 'To?" },
     { year: "2022", title: "Film Ambassador", detail: "Film Development Council of the Philippines" },
     { year: "2021", title: "2nd Place, Best Film, AGBO's No Sleep Till Film Festival (Year 1)", detail: "My House" }
   ],
