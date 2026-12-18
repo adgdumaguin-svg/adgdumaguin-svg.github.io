@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adam Dumaguin — Cinematographer</title>
+<meta name="description" content="Adam Dumaguin is a Filipino cinematographer based in Manila, shooting commercials, music videos and narrative film.">
+<meta property="og:title" content="Adam Dumaguin — Cinematographer">
+<meta property="og:description" content="Commercials, music videos and narrative film. Based in Manila.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--ink:#f2f0ec;--dim:#8a8781;--line:#222;--gap:clamp(6px,0.8vw,12px);--side:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Manrope,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:26px var(--side);transition:background .4s}
+header.solid{background:rgba(10,10,10,.92);backdrop-filter:blur(8px)}
+.brand{font-weight:700;font-size:15px;letter-spacing:.02em;line-height:1.25}
+.brand span{display:block;font-weight:400;color:var(--dim)}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 26px;font-size:14px}
+nav a{color:var(--dim);transition:color .2s;padding:2px 0}
+nav a:hover,nav a.on{color:var(--ink)}
+.menu{display:none;font-size:14px}
+@media(max-width:720px){
+  nav{display:none;position:fixed;inset:72px 0 auto;flex-direction:column;align-items:flex-start;gap:18px;padding:24px var(--side) 32px;background:var(--bg);font-size:22px}
+  nav.open{display:flex}
+  .menu{display:block;padding:4px 0}
+}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#000}
+.hero img,.hero iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.hero iframe{width:177.78vh;min-width:100%;height:56.25vw;min-height:100%;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hero img{opacity:0;transition:opacity 1.2s;transform:scale(1.04);animation:drift 24s ease-out forwards}
+.hero img.in{opacity:.82}
+@keyframes drift{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,transparent 28%,transparent 60%,rgba(0,0,0,.7) 100%)}
+.hero-info{position:absolute;z-index:2;left:var(--side);right:var(--side);bottom:clamp(28px,5vw,56px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.hero-info h1{font-weight:500;font-size:clamp(30px,5vw,56px);line-height:1.05;letter-spacing:-.02em;max-width:14ch}
+.play{display:inline-flex;align-items:center;gap:12px;font-size:14px;padding:12px 0}
+.play i{width:44px;height:44px;border:1px solid rgba(255,255,255,.6);border-radius:50%;display:grid;place-items:center;transition:background .25s,border-color .25s}
+.play i::before{content:"";border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.play:hover i{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <a class="brand" href="#top" id="brand">Adam Dumaguin<span>Cinematographer</span></a>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">menu</button>
+  <nav id="nav"></nav>
+</header>
+
+<section class="hero" id="top">
+  <div id="heroMedia"></div>
+  <div class="hero-info">
+    <h1 id="heroTitle"></h1>
+    <button class="play" id="heroPlay"><i></i><span>Play film</span></button>
+  </div>
+</section>
+
+<style>
+.work{padding:var(--gap) var(--side) clamp(60px,8vw,120px)}
+.filters{display:flex;flex-wrap:wrap;gap:8px 24px;padding:clamp(40px,6vw,80px) 0 clamp(20px,3vw,32px);font-size:14px;color:var(--dim)}
+.filters button{color:var(--dim);padding:6px 0;transition:color .2s}
+.filters button.on,.filters button:hover{color:var(--ink)}
+.filters .count{margin-left:auto;color:#55524d}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.tile{position:relative;aspect-ratio:16/9;overflow:hidden;background:#141414;cursor:pointer;text-align:left;display:block;width:100%}
+.tile.wide{grid-column:1/-1;aspect-ratio:2.39/1}
+.tile img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s,transform 1.2s cubic-bezier(.2,.7,.2,1),filter .5s}
+.tile img.in{opacity:1}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 55%);opacity:0;transition:opacity .4s}
+.cap{position:absolute;z-index:2;left:clamp(14px,2vw,26px);right:clamp(14px,2vw,26px);bottom:clamp(12px,1.8vw,22px);display:flex;justify-content:space-between;align-items:baseline;gap:16px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.cap b{font-weight:500;font-size:clamp(16px,1.6vw,21px);letter-spacing:-.01em;line-height:1.2}
+.cap small{font-size:13px;color:rgba(255,255,255,.7);white-space:nowrap}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.03)}
+.tile:hover::after,.tile:hover .cap,.tile:focus-visible::after,.tile:focus-visible .cap{opacity:1;transform:none}
+@media (hover:none),(max-width:720px){.tile::after,.cap{opacity:1;transform:none}}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.tile.wide{aspect-ratio:16/9}}
+.empty{color:var(--dim);padding:40px 0}
+</style>
+<section class="work" id="work">
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+.about{border-top:1px solid var(--line);padding:clamp(60px,8vw,120px) var(--side);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,5vw,80px)}
+.about h2,.contact h2{font-weight:400;font-size:14px;color:var(--dim)}
+.about p{font-size:clamp(20px,2.2vw,30px);line-height:1.35;letter-spacing:-.01em;max-width:30ch;margin-bottom:.8em}
+.about p+p{color:#b9b6b0}
+.contact{border-top:1px solid var(--line);padding:clamp(60px,8vw,120px) var(--side) clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,5vw,80px)}
+.mail{font-size:clamp(26px,4.4vw,60px);font-weight:500;letter-spacing:-.025em;line-height:1.05;overflow-wrap:anywhere;border-bottom:1px solid transparent;transition:border-color .3s}
+.mail:hover{border-color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-size:14px;color:var(--dim)}
+.links a:hover{color:var(--ink)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px var(--side) 36px;font-size:13px;color:#55524d}
+@media(max-width:720px){.about,.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about" id="about">
+  <h2>About</h2>
+  <div id="bio"></div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contact</h2>
+  <div>
+    <a class="mail" id="mail" href="#"></a>
+    <div class="links" id="links"></div>
+  </div>
+</section>
+
+<footer>
+  <span id="copy"></span>
+  <span id="loc"></span>
+</footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:#000;display:none;flex-direction:column;padding:20px var(--side) 24px}
+.lb.open{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}}
+.lb-top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px;color:var(--dim);min-height:44px}
+.lb-top button{padding:10px 0;color:var(--dim)}
+.lb-top button:hover{color:var(--ink)}
+.lb-stage{flex:1;display:grid;place-items:center;min-height:0;padding:12px 0}
+.lb-frame{width:min(100%,calc((100svh - 200px)*16/9));aspect-ratio:16/9;background:#0d0d0d}
+.lb-frame iframe{width:100%;height:100%;border:0;display:block}
+.lb-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 32px;flex-wrap:wrap;width:min(100%,calc((100svh - 200px)*16/9));margin:0 auto}
+.lb-meta h3{font-weight:500;font-size:clamp(18px,2vw,24px);letter-spacing:-.01em}
+.lb-meta dl{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:13px}
+.lb-meta dt{color:var(--dim)}
+.lb-nav{display:flex;gap:24px}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lb-top">
+    <div class="lb-nav"><button id="prev">← prev</button><button id="next">next →</button></div>
+    <button id="close">close ✕</button>
+  </div>
+  <div class="lb-stage"><div class="lb-frame" id="frame"></div></div>
+  <div class="lb-meta">
+    <h3 id="lbTitle"></h3>
+    <dl id="lbCredits"></dl>
+  </div>
+</div>
+
+<script src="projects.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  PROJECTS.forEach(p => p.id = slug(p.title));
+
+  /* ---- thumbnails from Vimeo (cached per session) ---- */
+  const thumbCache = {};
+  function thumb(p) {
+    if (p.thumb) return Promise.resolve(p.thumb);
+    if (thumbCache[p.vimeo]) return thumbCache[p.vimeo];
+    const fallback = `https://vumbnail.com/${p.vimeo}_large.jpg`;
+    return thumbCache[p.vimeo] = fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${p.vimeo}&width=1920`)
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => (d.thumbnail_url || fallback).replace(/-d_\d+x\d+/, "-d_1920x1080"))
+      .catch(() => fallback);
+  }
+  function loadImg(img, p) {
+    thumb(p).then(src => { img.onload = () => img.classList.add("in"); img.src = src; });
+  }
+
+  /* ---- static text ---- */
+  $("brand").innerHTML = `${esc(SITE.name)}<span>${esc(SITE.title)}</span>`;
+  $("bio").innerHTML = SITE.bio.map(t => `<p>${esc(t)}</p>`).join("");
+  $("mail").textContent = SITE.email;
+  $("mail").href = "mailto:" + SITE.email;
+  $("links").innerHTML = [["Vimeo", SITE.vimeo], ["Instagram", SITE.instagram], ["IMDb", SITE.imdb]]
+    .filter(l => l[1]).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>`).join("");
+  $("copy").textContent = `© ${new Date().getFullYear()} ${SITE.name}`;
+  $("loc").textContent = SITE.location;
+
+  /* ---- nav + filters ---- */
+  const used = CATEGORIES.filter(c => PROJECTS.some(p => p.category === c.id));
+  $("nav").innerHTML = `<a href="#work" data-f="all">work</a>` +
+    used.map(c => `<a href="#${c.id}" data-f="${c.id}">${esc(c.label)}</a>`).join("") +
+    `<a href="#about">about</a><a href="#contact">contact</a>`;
+  $("filters").innerHTML = `<button data-f="all">all work</button>` +
+    used.map(c => `<button data-f="${c.id}">${esc(c.label)}</button>`).join("") +
+    `<span class="count" id="count"></span>`;
+
+  /* ---- grid ---- */
+  let current = "all", list = PROJECTS;
+  function render(filter) {
+    current = filter;
+    list = filter === "all" ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+    // layout: featured = full width; otherwise pairs. A lone last tile goes wide so rows end together.
+    let half = 0;
+    const cells = list.map((p, i) => {
+      let wide = !!p.featured;
+      if (!wide) {
+        const restHalves = list.slice(i).findIndex(q => q.featured);
+        const run = (restHalves === -1 ? list.length - i : restHalves);
+        if (half % 2 === 0 && run === 1) wide = true; else half++;
+      }
+      if (wide) half = 0;
+      const cat = CATEGORIES.find(c => c.id === p.category);
+      return `<button class="tile${wide ? " wide" : ""}" data-i="${i}" aria-label="Play ${esc(p.title)}">
+        <img alt="" data-i="${i}">
+        <span class="cap"><b>${esc(p.title)}</b><small>${esc([p.client !== p.title && p.client, p.year].filter(Boolean).join(" · ") || (cat && cat.label))}</small></span>
+      </button>`;
+    });
+    $("grid").innerHTML = cells.join("") || `<p class="empty">Nothing here yet.</p>`;
+    $("grid").querySelectorAll("img").forEach(img => loadImg(img, list[img.dataset.i]));
+    $("count").textContent = `${list.length} ${list.length === 1 ? "film" : "films"}`;
+    document.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("on", el.dataset.f === filter));
+  }
+  $("grid").addEventListener("click", e => { const t = e.target.closest(".tile"); if (t) open(+t.dataset.i); });
+  $("filters").addEventListener("click", e => {
+    const b = e.target.closest("[data-f]"); if (!b) return;
+    history.replaceState(null, "", b.dataset.f === "all" ? "#work" : "#" + b.dataset.f);
+    render(b.dataset.f);
+  });
+
+  /* ---- hero ---- */
+  const heroP = (SITE.reel && { title: "Showreel", vimeo: SITE.reel, client: "", year: "" }) || PROJECTS.find(p => p.featured) || PROJECTS[0];
+  $("heroTitle").textContent = heroP.title;
+  const himg = document.createElement("img"); himg.alt = "";
+  $("heroMedia").append(himg); loadImg(himg, heroP);
+  $("heroPlay").onclick = () => SITE.reel ? openVideo(heroP) : open(PROJECTS.indexOf(heroP), PROJECTS);
+
+  /* ---- lightbox ---- */
+  let lbList = list, lbIndex = 0, lastFocus;
+  function openVideo(p) {
+    $("frame").innerHTML = `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(p.vimeo)}?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(p.title)}"></iframe>`;
+    $("lbTitle").textContent = p.title;
+    const cat = CATEGORIES.find(c => c.id === p.category);
+    $("lbCredits").innerHTML = [["Client", p.client], ["Director", p.director], ["Role", p.role], ["Year", p.year], ["Type", cat && cat.label]]
+      .filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+    if (!$("lb").classList.contains("open")) { lastFocus = document.activeElement; $("lb").classList.add("open"); document.body.style.overflow = "hidden"; $("close").focus(); }
+  }
+  function open(i, src) {
+    lbList = src || list; lbIndex = (i + lbList.length) % lbList.length;
+    $("prev").hidden = $("next").hidden = lbList.length < 2;
+    openVideo(lbList[lbIndex]);
+  }
+  function close() {
+    $("lb").classList.remove("open"); $("frame").innerHTML = ""; document.body.style.overflow = "";
+    lastFocus && lastFocus.focus();
+  }
+  $("close").onclick = close;
+  $("prev").onclick = () => open(lbIndex - 1, lbList);
+  $("next").onclick = () => open(lbIndex + 1, lbList);
+  addEventListener("keydown", e => {
+    if (!$("lb").classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowRight") open(lbIndex + 1, lbList);
+    if (e.key === "ArrowLeft") open(lbIndex - 1, lbList);
+  });
+
+  /* ---- header + mobile menu ---- */
+  const hdr = $("hdr");
+  const onScroll = () => hdr.classList.toggle("solid", scrollY > innerHeight * 0.6);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  $("menuBtn").onclick = () => { const o = $("nav").classList.toggle("open"); $("menuBtn").setAttribute("aria-expanded", o); $("menuBtn").textContent = o ? "close" : "menu"; };
+  $("nav").addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    $("nav").classList.remove("open"); $("menuBtn").textContent = "menu";
+    if (a.dataset.f) {
+      e.preventDefault();
+      history.replaceState(null, "", a.getAttribute("href"));
+      render(a.dataset.f);
+      $("work").scrollIntoView();
+    }
+  });
+
+  /* ---- routing: #commercial, #music, #corporate ---- */
+  const h = location.hash.slice(1);
+  render(used.some(c => c.id === h) ? h : "all");
+  if (used.some(c => c.id === h)) setTimeout(() => $("work").scrollIntoView(), 50);
+}
+</script>
+</body>
+</html>
