@@ -169,7 +169,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     const fallback = `https://vumbnail.com/${p.vimeo}_large.jpg`;
     return thumbCache[p.vimeo] = fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${p.vimeo}&width=1920`)
       .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => (d.thumbnail_url || fallback).replace(/-d_\d+x\d+/, "-d_1920x1080"))
+      .then(d => (d.thumbnail_url || fallback).replace(/-d_\d+(x\d+)?/, "-d_1920x1080"))
       .catch(() => fallback);
   }
   function loadImg(img, p) {
