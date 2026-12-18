@@ -36,7 +36,7 @@ const SITE = {
     { year: "2025", title: "Nominee, Short Movie Director of the Year", detail: "Star Awards for Movies · Kita Mo 'To?" },
     { year: "",     title: "Best Screenplay, FAMAS Awards", detail: "Kita Mo 'To?" },
     { year: "2022", title: "Film Ambassador", detail: "Film Development Council of the Philippines" },
-    { year: "2021", title: "Winner, AGBO's No Sleep Till Film Festival", detail: "My House" }
+    { year: "2021", title: "2nd Place, Best Film, AGBO's No Sleep Till Film Festival (Year 1)", detail: "My House" }
   ],
   // Optional: a Vimeo ID for a showreel. Leave "" to use the first featured project.
   reel: ""
