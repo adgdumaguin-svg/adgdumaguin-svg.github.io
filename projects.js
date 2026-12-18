@@ -38,6 +38,10 @@ const SITE = {
     { year: "2022", title: "Film Ambassador", detail: "Film Development Council of the Philippines" },
     { year: "2021", title: "2nd Place, Best Film, AGBO's No Sleep Till Film Festival (Year 1)", detail: "My House" }
   ],
+  // Portrait shown in the About section. To change it, upload a new image to the
+  // repository (Add file > Upload files) and put its file name here.
+  photo: "portrait.jpg",
+  photoCredit: "Photo: Great Image",
   // Optional: a Vimeo ID for a showreel. Leave "" to use the first featured project.
   reel: ""
 };

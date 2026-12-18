@@ -99,6 +99,10 @@ nav a:hover,nav a.on{color:var(--ink)}
 .about h2,.contact h2{font-weight:400;font-size:14px;color:var(--dim)}
 .about p{font-size:clamp(20px,2.2vw,30px);line-height:1.35;letter-spacing:-.01em;max-width:30ch;margin-bottom:.8em}
 .about p+p{color:#b9b6b0}
+.side figure{margin-top:24px;max-width:340px}
+.side img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#1a1a1a}
+.side figcaption{margin-top:8px;font-size:13px;color:#55524d}
+@media(max-width:720px){.side figure{max-width:300px}}
 .awards{list-style:none;margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--line);max-width:640px}
 .awards li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
 .awards .yr{color:var(--dim);font-size:14px;padding-top:2px}
@@ -113,7 +117,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 @media(max-width:720px){.about,.contact{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="about" id="about">
-  <h2>About</h2>
+  <div class="side"><h2>About</h2><figure id="photo" hidden><img id="photoImg" alt="Portrait of Adam Dumaguin" width="640" height="800" loading="lazy"><figcaption id="photoCredit"></figcaption></figure></div>
   <div><div id="bio"></div><ul class="awards" id="awards"></ul></div>
 </section>
 
@@ -184,6 +188,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   /* ---- static text ---- */
   $("brand").innerHTML = `${esc(SITE.name)}<span>${esc(SITE.title)}</span>`;
   $("bio").innerHTML = SITE.bio.map(t => `<p>${esc(t)}</p>`).join("");
+  if (SITE.photo) { $("photoImg").src = SITE.photo; $("photoCredit").textContent = SITE.photoCredit || ""; $("photo").hidden = false; }
   const awards = SITE.awards || [];
   $("awards").innerHTML = awards.map(a => `<li><span class="yr">${esc(a.year)}</span><div><b>${esc(a.title)}</b><small>${esc(a.detail)}</small></div></li>`).join("");
   if (!awards.length) $("awards").remove();
