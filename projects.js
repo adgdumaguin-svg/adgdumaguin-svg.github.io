@@ -41,6 +41,7 @@ const SITE = {
   // Awards and recognition, newest first. Shown under the bio.
   awards: [
     { year: "2026", title: "Best Cinematography, Cinemalaya Independent Film Festival", detail: "Balanghai Trophy · Only Known to Us" },
+    { year: "2026", title: "Short Movie of the Year, 42nd Star Awards for Movies", detail: "City's Laundry and Taxes · as Director of Photography" },
     { year: "2025", title: "Nominee, Short Movie Director of the Year", detail: "Star Awards for Movies · Kita Mo 'To?" },
     { year: "2024", title: "Best Screenplay, FAMAS Awards", detail: "Kita Mo 'To?" },
     { year: "2022", title: "Film Ambassador", detail: "Film Development Council of the Philippines" },
@@ -145,7 +146,7 @@ const PROJECTS = [
     video: "bare-n-bliss-nadine.mp4",
     thumb: "bare-n-bliss-nadine.jpg",
     category: "commercial",
-    year: "",
+    year: "2023",
     client: "Bare n' Bliss",
     role: "Director of Photography",
     director: ""
