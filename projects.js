@@ -161,15 +161,6 @@ const PROJECTS = [
     director: ""
   },
   {
-    title: "Vien King — Isa Pang Habang Panahon",
-    youtube: "3DhZcXK6IA0",
-    category: "music",
-    year: "2025",
-    client: "ABS-CBN Star Music",
-    role: "Director of Photography",
-    director: "Zchielo Maxine"
-  },
-  {
     title: "JM Dela Cerna & Marielle Montellano — Paano Ba Ang Magmahal",
     youtube: "Dsi6JMkcpfk",
     category: "music",
