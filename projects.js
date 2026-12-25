@@ -20,7 +20,7 @@
 const SITE = {
   name: "Adam Dumaguin",
   title: "Cinematographer",
-  email: "adgdumaguin@gmail.com",
+  email: "work@adamdumaguin.com",
   location: "Manila, Philippines",
   vimeo: "https://vimeo.com/user121046718",
   instagram: "https://www.instagram.com/adam_dmgn/",
