@@ -80,9 +80,9 @@ nav a:hover,nav a.on{color:var(--ink)}
 .tile img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s,transform 1.2s cubic-bezier(.2,.7,.2,1),filter .5s}
 .tile img.in{opacity:1}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 55%);opacity:0;transition:opacity .4s}
-.cap{position:absolute;z-index:2;left:clamp(14px,2vw,26px);right:clamp(14px,2vw,26px);bottom:clamp(12px,1.8vw,22px);display:flex;justify-content:space-between;align-items:baseline;gap:16px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.cap{position:absolute;z-index:2;left:clamp(14px,2vw,26px);right:clamp(14px,2vw,26px);bottom:clamp(12px,1.8vw,22px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
 .cap b{font-weight:500;font-size:clamp(16px,1.6vw,21px);letter-spacing:-.01em;line-height:1.2}
-.cap small{font-size:13px;color:rgba(255,255,255,.7);white-space:nowrap}
+.cap small{font-size:13px;color:rgba(255,255,255,.7)}
 .tile:hover img,.tile:focus-visible img{transform:scale(1.03)}
 .tile:hover::after,.tile:hover .cap,.tile:focus-visible::after,.tile:focus-visible .cap{opacity:1;transform:none}
 @media (hover:none),(max-width:720px){.tile::after,.cap{opacity:1;transform:none}}
@@ -143,7 +143,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 .lb-top button:hover{color:var(--ink)}
 .lb-stage{flex:1;display:grid;place-items:center;min-height:0;padding:12px 0}
 .lb-frame{width:min(100%,calc((100svh - 200px)*16/9));aspect-ratio:16/9;background:#0d0d0d}
-.lb-frame iframe{width:100%;height:100%;border:0;display:block}
+.lb-frame iframe,.lb-frame video{width:100%;height:100%;border:0;display:block;background:#000;object-fit:contain}
 .lb-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 32px;flex-wrap:wrap;width:min(100%,calc((100svh - 200px)*16/9));margin:0 auto}
 .lb-meta h3{font-weight:500;font-size:clamp(18px,2vw,24px);letter-spacing:-.01em}
 .lb-meta dl{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:13px}
@@ -172,8 +172,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 
   /* ---- thumbnails from Vimeo (cached per session) ---- */
   const thumbCache = {};
+  const playable = p => !!(p.vimeo || p.youtube || p.video);
   function thumb(p) {
     if (p.thumb) return Promise.resolve(p.thumb);
+    if (p.youtube) return Promise.resolve(`https://i.ytimg.com/vi/${encodeURIComponent(p.youtube)}/maxresdefault.jpg`);
     if (thumbCache[p.vimeo]) return thumbCache[p.vimeo];
     const fallback = `https://vumbnail.com/${p.vimeo}_large.jpg`;
     return thumbCache[p.vimeo] = fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${p.vimeo}&width=1920`)
@@ -182,7 +184,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
       .catch(() => fallback);
   }
   function loadImg(img, p) {
-    thumb(p).then(src => { img.onload = () => img.classList.add("in"); img.src = src; });
+    thumb(p).then(src => {
+      img.onload = () => img.classList.add("in");
+      img.onerror = () => { if (/maxresdefault/.test(img.src)) img.src = img.src.replace("maxresdefault", "hqdefault"); };
+      img.src = src;
+    });
   }
 
   /* ---- static text ---- */
@@ -224,9 +230,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
       }
       if (wide) half = 0;
       const cat = CATEGORIES.find(c => c.id === p.category);
-      return `<button class="tile${wide ? " wide" : ""}" data-i="${i}" aria-label="Play ${esc(p.title)}">
+      const ext = !playable(p) && p.link;
+      const site = ext ? (/facebook\.com/.test(p.link) ? "Facebook" : /instagram\.com/.test(p.link) ? "Instagram" : "external site") : "";
+      const sub = [p.note || [p.client !== p.title && p.client, p.year].filter(Boolean).join(" · ") || (cat && cat.label), ext && `${site} ↗`].filter(Boolean).join(" · ");
+      return `<button class="tile${wide ? " wide" : ""}" data-i="${i}" aria-label="${ext ? `Watch ${esc(p.title)} on ${site}` : `Play ${esc(p.title)}`}">
         <img alt="" data-i="${i}">
-        <span class="cap"><b>${esc(p.title)}</b><small>${esc([p.client !== p.title && p.client, p.year].filter(Boolean).join(" · ") || (cat && cat.label))}</small></span>
+        <span class="cap"><b>${esc(p.title)}</b><small>${esc(sub)}</small></span>
       </button>`;
     });
     $("grid").innerHTML = cells.join("") || `<p class="empty">Nothing here yet.</p>`;
@@ -234,7 +243,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     $("count").textContent = `${list.length} ${list.length === 1 ? "film" : "films"}`;
     document.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("on", el.dataset.f === filter));
   }
-  $("grid").addEventListener("click", e => { const t = e.target.closest(".tile"); if (t) open(+t.dataset.i); });
+  $("grid").addEventListener("click", e => { const t = e.target.closest(".tile"); if (t) open(list[+t.dataset.i], list); });
   $("filters").addEventListener("click", e => {
     const b = e.target.closest("[data-f]"); if (!b) return;
     history.replaceState(null, "", b.dataset.f === "all" ? "#work" : "#" + b.dataset.f);
@@ -246,35 +255,42 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   $("heroTitle").textContent = heroP.title;
   const himg = document.createElement("img"); himg.alt = "";
   $("heroMedia").append(himg); loadImg(himg, heroP);
-  $("heroPlay").onclick = () => SITE.reel ? openVideo(heroP) : open(PROJECTS.indexOf(heroP), PROJECTS);
+  $("heroPlay").onclick = () => SITE.reel ? openVideo(heroP) : open(heroP, PROJECTS);
 
   /* ---- lightbox ---- */
   let lbList = list, lbIndex = 0, lastFocus;
   function openVideo(p) {
-    $("frame").innerHTML = `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(p.vimeo)}?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(p.title)}"></iframe>`;
+    const src = p.youtube
+      ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.youtube)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
+      : `https://player.vimeo.com/video/${encodeURIComponent(p.vimeo)}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`;
+    $("frame").innerHTML = p.video
+      ? `<video src="${esc(p.video)}"${p.thumb ? ` poster="${esc(p.thumb)}"` : ""} controls autoplay playsinline title="${esc(p.title)}"></video>`
+      : `<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="${esc(p.title)}"></iframe>`;
     $("lbTitle").textContent = p.title;
     const cat = CATEGORIES.find(c => c.id === p.category);
     $("lbCredits").innerHTML = [["Client", p.client], ["Director", p.director], ["Role", p.role], ["Year", p.year], ["Type", cat && cat.label]]
       .filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
     if (!$("lb").classList.contains("open")) { lastFocus = document.activeElement; $("lb").classList.add("open"); document.body.style.overflow = "hidden"; $("close").focus(); }
   }
-  function open(i, src) {
-    lbList = src || list; lbIndex = (i + lbList.length) % lbList.length;
+  function open(p, src) {
+    if (!playable(p)) { if (p.link) window.open(p.link, "_blank", "noopener"); return; }
+    lbList = (src || list).filter(playable); lbIndex = lbList.indexOf(p);
     $("prev").hidden = $("next").hidden = lbList.length < 2;
-    openVideo(lbList[lbIndex]);
+    openVideo(p);
   }
+  const step = d => { lbIndex = (lbIndex + d + lbList.length) % lbList.length; openVideo(lbList[lbIndex]); };
   function close() {
     $("lb").classList.remove("open"); $("frame").innerHTML = ""; document.body.style.overflow = "";
     lastFocus && lastFocus.focus();
   }
   $("close").onclick = close;
-  $("prev").onclick = () => open(lbIndex - 1, lbList);
-  $("next").onclick = () => open(lbIndex + 1, lbList);
+  $("prev").onclick = () => step(-1);
+  $("next").onclick = () => step(1);
   addEventListener("keydown", e => {
     if (!$("lb").classList.contains("open")) return;
     if (e.key === "Escape") close();
-    if (e.key === "ArrowRight") open(lbIndex + 1, lbList);
-    if (e.key === "ArrowLeft") open(lbIndex - 1, lbList);
+    if (e.key === "ArrowRight") step(1);
+    if (e.key === "ArrowLeft") step(-1);
   });
 
   /* ---- header + mobile menu ---- */

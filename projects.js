@@ -5,14 +5,22 @@
    TO ADD A VIDEO:
    1. Upload it to Vimeo. Copy the number at the end of its link
       (vimeo.com/1218647477  ->  "1218647477").
+      A YouTube video works too: use  youtube: "FdEtX5Mkltw"  (the code
+      after watch?v= in its link) in place of vimeo.
+      A video file of your own (keep it small, ideally under 20 MB): upload
+      it to the repository and use  video: "file.mp4"  plus  thumb: "file.jpg".
+      For a video that can't be played on the site (e.g. Facebook), use
+      link: "https://..." plus thumb: "image.jpg" (an image uploaded to
+      the repository); the tile then opens that page in a new tab.
    2. Copy one block below, paste it at the TOP of the list,
       and change the details. Newest first = shows first.
    3. Save. The thumbnail is pulled from Vimeo automatically.
 
-   category: "commercial", "music" or "corporate"
+   category: "narrative", "commercial", "music" or "corporate"
              (add a new one in CATEGORIES below if you need it)
    featured: true  -> shows as the big full-width tile
    role / director / client: optional — leave "" to hide
+   note: optional — short line shown on the tile in place of client · year
    thumb: optional — paste your own image link to override
           the Vimeo thumbnail
    ========================================================= */
@@ -47,6 +55,7 @@ const SITE = {
 };
 
 const CATEGORIES = [
+  { id: "narrative",  label: "narrative" },
   { id: "commercial", label: "commercials" },
   { id: "music",      label: "music & live" },
   { id: "corporate",  label: "corporate" }
@@ -62,6 +71,28 @@ const PROJECTS = [
     role: "",
     director: "",
     featured: true
+  },
+  {
+    title: "Only Known to Us — Trailer",
+    youtube: "FdEtX5Mkltw",
+    category: "narrative",
+    year: "2026",
+    client: "",
+    role: "Director of Photography",
+    director: "David R. Corpuz",
+    note: "Cinemalaya 2026 · Best Cinematography",
+    featured: true
+  },
+  {
+    title: "City's Laundry and Taxes",
+    link: "https://www.facebook.com/reel/1114652654641529",
+    thumb: "citys-laundry.jpg",
+    category: "narrative",
+    year: "2025",
+    client: "",
+    role: "Director of Photography",
+    director: "Diana Galang",
+    note: "Short Movie of the Year, Star Awards"
   },
   {
     title: "White Coat x Agatha Wong",
@@ -110,6 +141,16 @@ const PROJECTS = [
     director: ""
   },
   {
+    title: "Bare n' Bliss — Nadine Lustre",
+    video: "bare-n-bliss-nadine.mp4",
+    thumb: "bare-n-bliss-nadine.jpg",
+    category: "commercial",
+    year: "",
+    client: "Bare n' Bliss",
+    role: "Director of Photography",
+    director: ""
+  },
+  {
     title: "Sprinto Summer",
     vimeo: "1218780322",
     category: "commercial",
@@ -117,6 +158,24 @@ const PROJECTS = [
     client: "Sprinto",
     role: "",
     director: ""
+  },
+  {
+    title: "Vien King — Isa Pang Habang Panahon",
+    youtube: "3DhZcXK6IA0",
+    category: "music",
+    year: "2025",
+    client: "ABS-CBN Star Music",
+    role: "Director of Photography",
+    director: "Zchielo Maxine"
+  },
+  {
+    title: "JM Dela Cerna & Marielle Montellano — Paano Ba Ang Magmahal",
+    youtube: "Dsi6JMkcpfk",
+    category: "music",
+    year: "2025",
+    client: "ABS-CBN Star Music",
+    role: "Director of Photography",
+    director: "Benedict Mariategue"
   },
   {
     title: "Maynilad — New Water",
